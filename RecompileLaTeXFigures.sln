@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.3.32929.385
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RecompileLaTeXFigures", "RecompileLaTeXFigures\RecompileLaTeXFigures.csproj", "{AAFDF5B9-8708-4707-BB70-87857F710ACC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RecompileLaTeXFiguresVsCode", "RecompileLaTeXFiguresVsCode\RecompileLaTeXFiguresVsCode.csproj", "{47F0AA71-9CAB-492A-BCE3-855B75937713}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{AAFDF5B9-8708-4707-BB70-87857F710ACC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AAFDF5B9-8708-4707-BB70-87857F710ACC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AAFDF5B9-8708-4707-BB70-87857F710ACC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AAFDF5B9-8708-4707-BB70-87857F710ACC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{47F0AA71-9CAB-492A-BCE3-855B75937713}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{47F0AA71-9CAB-492A-BCE3-855B75937713}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{47F0AA71-9CAB-492A-BCE3-855B75937713}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{47F0AA71-9CAB-492A-BCE3-855B75937713}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {AA957D21-3F80-498C-B948-0F7844D45DCF}
+	EndGlobalSection
+EndGlobal

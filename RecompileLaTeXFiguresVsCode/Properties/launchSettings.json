@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "RecompileLaTeXFiguresVsCode": {
+      "commandName": "Project",
+      "commandLineArgs": "D:\\Phd\\LaTeX\\Phd_JurgenVandendriessche"
+    }
+  }
+}
