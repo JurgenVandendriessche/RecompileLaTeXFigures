@@ -1,0 +1,441 @@
+{
+    // Don't show quick suggestions when typing a text.
+    "editor.quickSuggestions": {
+        "other": false,
+        "comments": false,
+        "strings": false
+    },
+    // Uncomment this to sort by author (mainly for the online bib)
+    // "latex-workshop.bibtex-format.sortby": ["author", "key"],
+    "latex-workshop.bibtex-fields.sort.enabled":true,
+    "latex-workshop.bibtex-fields.order" :[
+        "title",
+        "subtitle",
+        "author",
+        "booktitle",
+        "editor",
+        "date",
+        "year",
+        "month",
+        "day",
+        "location",
+        "publisher",
+        "address",
+        "organization",
+        "journal",
+        "volume",
+        "number",
+        "pages",
+        "article-number",
+        "series",
+        "isbn",
+        "issn",
+        "doi",
+        "url",
+        "note",
+        "addendum"
+    ],
+    // Latex: build processes and tools for acronyms
+    "latex-workshop.latex.recipes": [
+        {
+            "name": "latexmk 🔃",
+            "tools": [
+                "latexmk"
+            ]
+        },
+        {
+            "name": "latexmk (latexmkrc)",
+            "tools": [
+                "latexmk_rconly"
+            ]
+        },
+        {
+            "name": "latexmk (lualatex)",
+            "tools": [
+                "lualatexmk"
+            ]
+        },
+        {
+            "name": "latexmk (xelatex)",
+            "tools": [
+                "xelatexmk"
+            ]
+        },
+        {
+            "name": "pdflatex ➞ bibtex ➞ pdflatex × 2",
+            "tools": [
+                "pdflatex",
+                "bibtex",
+                "pdflatex",
+                "pdflatex"
+            ]
+        },
+        {
+            "name": "Compile Rnw files",
+            "tools": [
+                "rnw2tex",
+                "latexmk"
+            ]
+        },
+        {
+            "name": "Compile Jnw files",
+            "tools": [
+                "jnw2tex",
+                "latexmk"
+            ]
+        },
+        {
+            "name": "tectonic",
+            "tools": [
+                "tectonic"
+            ]
+        },
+        {
+            "name": "Jurgen Custom Build",
+            "tools": [
+                "pdflatex",
+                "biber",
+                "makeglossaries",
+                "pdflatex",
+                "pdflatex"
+            ]
+        },
+        {
+            "name": "pdflatex",
+            "tools": [
+                "pdflatex"
+            ]
+        },
+        {
+            "name": "build figures",
+            "tools": [
+                "compileAllFigures"
+            ]
+        },
+        {
+            "name": "lualatex",
+            "tools": [
+                "lualatex"
+            ]
+        },
+    ],
+    "latex-workshop.latex.tools": [
+        {
+            "name": "latexmk",
+            "command": "latexmk",
+            "args": [
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "-pdf",
+                "-outdir=%OUTDIR%",
+                "%DOC%"
+            ],
+            "env": {}
+        },
+        {
+            "name": "lualatexmk",
+            "command": "latexmk",
+            "args": [
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "-lualatex",
+                "-outdir=%OUTDIR%",
+                "%DOC%"
+            ],
+            "env": {}
+        },
+        {
+            "name": "xelatexmk",
+            "command": "latexmk",
+            "args": [
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "-xelatex",
+                "-outdir=%OUTDIR%",
+                "%DOC%"
+            ],
+            "env": {}
+        },
+        {
+            "name": "latexmk_rconly",
+            "command": "latexmk",
+            "args": [
+                "%DOC%"
+            ],
+            "env": {}
+        },
+        {
+            "name": "pdflatex",
+            "command": "pdflatex",
+            "args": [
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "%DOC%"
+            ],
+            "env": {}
+        },
+        {
+            "name": "bibtex",
+            "command": "bibtex",
+            "args": [
+                "%DOCFILE%"
+            ],
+            "env": {}
+        },
+        {
+            "name": "rnw2tex",
+            "command": "Rscript",
+            "args": [
+                "-e",
+                "knitr::opts_knit$set(concordance = TRUE); knitr::knit('%DOCFILE_EXT%')"
+            ],
+            "env": {}
+        },
+        {
+            "name": "jnw2tex",
+            "command": "julia",
+            "args": [
+                "-e",
+                "using Weave; weave(\"%DOC_EXT%\", doctype=\"tex\")"
+            ],
+            "env": {}
+        },
+        {
+            "name": "jnw2texmintex",
+            "command": "julia",
+            "args": [
+                "-e",
+                "using Weave; weave(\"%DOC_EXT%\", doctype=\"texminted\")"
+            ],
+            "env": {}
+        },
+        {
+            "name": "tectonic",
+            "command": "tectonic",
+            "args": [
+                "--synctex",
+                "--keep-logs",
+                "%DOC%.tex"
+            ],
+            "env": {}
+        },
+        {
+            "name": "biber",
+            "command": "biber",
+            "args": [
+                "%DOCFILE%"
+            ]
+        },
+        {
+            "name": "makeglossaries",
+            "command": "makeglossaries",
+            "args": [
+                "%DOCFILE%"
+            ]
+        },
+        {
+            "name" : "compileAllFigures",
+            "command": "RecompileLaTeXFiguresVsCode",
+            "args": [
+                "%WORKSPACE_FOLDER%"
+            ]
+        },
+        {
+            "name": "lualatex",
+            "command": "lualatex",
+            "args": [
+                "--c-style-errors",
+                "--interaction=nonstopmode",
+                "%DOC%"
+            ],
+        }
+    ],
+    // For the full document
+    "latex-workshop.latex.recipe.default": "Jurgen Custom Build",
+    // For figures
+    // "latex-workshop.latex.recipe.default": "pdflatex",
+    // For waterfall diagrams
+    // "latex-workshop.latex.recipe.default": "lualatex",
+    // Grammarly
+    "grammarly.files.include": ["**/*.tex"],
+    // Exclude specific files (NOTE: relative path does not work, so I use **/ instead of ./)
+    "grammarly.files.exclude": [
+        "**/Figures/**.tex",
+        "**/pre-text/jury.tex",
+    ],
+    // List of words ignored by the spell checker tool.
+    "cSpell.ignoreWords": [
+        "Segers",
+        "Jurgen",
+        "Vandendriessche",
+        "Alexa",
+        "Siri",
+        "ymajorgrids",
+        "ymin",
+        "ymax",
+        "ybar",
+        "ylabel",
+        "ytick",
+        "xmajorgrids",
+        "xmin",
+        "xmax",
+        "xbar",
+        "xlabel",
+        "xtick",
+        "lightgray",
+        "imshow",
+        "colormap",
+        "applycolormap",
+        "softdevice",
+        "SEGGER",
+        "usleep",
+        "Zynq",
+        "UltraScale",
+        "Microsemi",
+        "Xillybus",
+        "pthread",
+        "YUYV",
+        "MJPEG",
+        "imwrite",
+        "imencode",
+        "waitkey",
+        "Xillinux",
+        "ROI",
+        "Vitis",
+        "UMAP",
+        "SPH0641LU4H",
+        "SPH0655LM4H-1",
+        "WSN",
+        "BLE",
+        "FLR",
+        "cvtColor",
+        "Zedboard",
+        "Tonnetz",
+        "Cepstral",
+        "Keras",
+        "Mobilenet",
+        "freesound",
+        "librosa",
+        "caffe",
+        "glsentrytext",
+        "glsentrylong",
+        "conv",
+        "QKeras",
+        "Relu",
+        "Softmax",
+        "Zeropadding2D",
+        "NXP",
+        "BCM2711",
+        "XCZU7EV",
+        "XCZU9EG",
+        "ZCU102",
+        "ZCU104",
+        "Brevitas",
+        "tflite",
+        "DPUCZDX8G",
+        "DPUCADF8H",
+        "Alveo",
+        "spectro-temporal",
+        "LUT",
+        "DSP",
+        "QAT",
+        "PTQ",
+        "CHaiDNN",
+        "IRPS5401",
+        "hwmon",
+        "VGG16",
+        "FGPU",
+        "Kedia",
+        "Jiang",
+        "Goel",
+        "CSB-CNN",
+        "MNIST",
+        "xmodel",
+        "Grobler",
+        "DCASE",
+        "SELDNet",
+        "Vera-Diaz",
+        "Norsonic",
+        "fstrim",
+        "QSC",
+        "UAMP",
+        "CABE",
+        "Sorama",
+        "SELD",
+        "P-SRP",
+        "Umesh",
+        "Abdellah",
+        "mels",
+        "SNR",
+        "Jetson",
+    ],
+    "cSpell.words": [
+        "heatmaps",
+        "beamforming",
+        "beamformer",
+        "beamformed",
+        "presynthesis",
+        "Vivado",
+        "BRAM",
+        "LUTRAM",
+        "lanczos",
+        "denoising",
+        "grayscale",
+        "upscaled",
+        "downscaled",
+        "downscaling",
+        "kBps",
+        "Mbps",
+        "microcontroller",
+        "microcontrollers",
+        "sinc",
+        "colorspace",
+        "Nyquist",
+        "oversampled",
+        "RGB",
+        "DPU",
+        "TPU",
+        "convolutional",
+        "melspectrogram",
+        "FFT",
+        "quantizer",
+        "Depthwise",
+        "elementwise",
+        "pointwise",
+        "backpropagation",
+        "overfitting",
+        "undervolting",
+        "AXI",
+        "PetaLinux",
+        "overconsumption",
+        "datasheet",
+        "overfit",
+        "DMA",
+        "Beamwidth",
+        "Directivity",
+        "Hadamardproduct",
+        "Hadamard",
+        "Verilog",
+        "netlists",
+        "chatbots",
+        "wirelessly",
+        "Rapptor",
+        "PDM",
+        "bitstreams",
+    ],
+    "cSpell.ignorePaths": [
+        "package-lock.json",
+        "node_modules",
+        "vscode-extension",
+        ".git/objects",
+        ".vscode",
+        ".vscode-insiders",
+        "pre-text/ack.tex",
+        "**/Figures/**",
+        "CommentsJury.txt",
+    ],
+}
